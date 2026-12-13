@@ -211,7 +211,9 @@ body.no-cursor .cursor { display: block; }
 
 /* Split text: each word wrapped, each line masked */
 .split { display: inline-block; }
-.split .w { display: inline-block; overflow: hidden; vertical-align: top; }
+/* The mask is padded (and the padding cancelled with negative margins, so layout is unchanged)
+   so descenders, ascenders and italic overhang aren't clipped by the tight display line-heights. */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.1em 0.08em 0.28em; margin: -0.1em -0.08em -0.28em; }
 .split .w > * { display: inline-block; will-change: transform; }
 .split .sp { display: inline-block; width: 0.28em; }
 
@@ -719,7 +721,10 @@ body.no-cursor .cursor { display: block; }
 .contact__value--todo { color: var(--ink-3); border-bottom: 1px dashed var(--ink-4); padding-bottom: 2px; }
 .contact__value--todo::after { display: none; }
 .videos__grid .video:nth-child(4) { margin-top: 64px; }
+/* odd number of small videos: the last one spans the row instead of leaving a hole */
+.videos__grid .video:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2.39 / 1; }
 @media (max-width: 860px) {
+  .videos__grid .video:last-child:nth-child(odd) { aspect-ratio: 16 / 9; }
   .videos__grid .video:nth-child(4) { margin-top: 0; }
 }
 

@@ -14,7 +14,7 @@ window.SITE = {
     name: "NAITSMUSIC",
     short: "NAITS",
     handle: "@naitsmusic",
-    tagline: "The new single “no one else” is out now.",
+    tagline: "The new single “drink, smoke & talk” is out now.",
     location: "Oslo, Norway",
   },
 
@@ -33,15 +33,15 @@ window.SITE = {
     image: "assets/images/hero-banner.jpg",      // official YouTube channel banner (2048px) — alt: artist-apple.jpg / artist-yt.jpg
     position: "62% 30%",                         // focal point (CSS background-position)
     filter: "grayscale(0.15) contrast(1.06) brightness(1)",   // this image is already dark & graded; override the default darkening
-    listenUrl: "https://open.spotify.com/track/12eG3kPPnYhNaOmxaZe96p",
-    watchUrl: "https://www.youtube.com/watch?v=Gs8M_jEJOjE",
+    listenUrl: "https://open.spotify.com/track/5MNCVZ5QgxlCiD5ratABDm",
+    watchUrl: "https://www.youtube.com/watch?v=Y6ewel2JJgI",
   },
 
   /* ---------- NOW PLAYING STRIP ---------- */
   nowPlaying: {
-    title: "no one else",
+    title: "drink, smoke & talk",
     meta:  "Out now",
-    url:   "https://open.spotify.com/track/12eG3kPPnYhNaOmxaZe96p",
+    url:   "https://open.spotify.com/track/5MNCVZ5QgxlCiD5ratABDm",
   },
 
   /* ---------- MUSIC ---------- */
@@ -49,14 +49,27 @@ window.SITE = {
   releases: [
     {
       featured: true,
+      title: "drink, smoke & talk",
+      preview: "https://p.scdn.co/mp3-preview/acb69a6a89bae9f2c8def67c84d87b479eda34b4",   // 30s preview (Spotify) — powers the in-page player
+      type: "Single",
+      date: "27 Nov 2026",
+      label: "℗ 2026 Pigeon Gang",
+      image: "assets/images/drink-smoke-talk.jpg",
+      description: "The new single from Naits, out 27 November 2026 on Pigeon Gang. Out now on every platform.",
+      tracklist: [{ title: "drink, smoke & talk", duration: "2:53" }],
+      links: {
+        spotify: "https://open.spotify.com/track/5MNCVZ5QgxlCiD5ratABDm",
+        apple:   "https://music.apple.com/us/album/drink-smoke-talk-single/6833370939",
+        youtube: "https://www.youtube.com/watch?v=Y6ewel2JJgI",
+      },
+    },
+    {
       title: "no one else",
       preview: "https://p.scdn.co/mp3-preview/6a6abc10f2e9dc94da9fe4ce6a35fc6de56e961a",   // 30s preview (Spotify) — powers the in-page player
       type: "Single",
-      date: "30 Jan 2026",
+      date: "2026",
       label: "℗ 2026 Pigeon Gang",
       image: "assets/images/no-one-else.jpg",
-      description: "The new single from Naits — three minutes in his own lane: sad lyrics, high tempo, a melodic top-line. Out now on every platform.",
-      tracklist: [{ title: "no one else", duration: "2:57" }],
       links: {
         spotify:    "https://open.spotify.com/track/12eG3kPPnYhNaOmxaZe96p",
         apple:      "https://music.apple.com/us/album/no-one-else-single/1868038459",
@@ -166,8 +179,9 @@ window.SITE = {
   /* ---------- VIDEOS ---------- */
   // All from the official channel youtube.com/@NINJANAITS. First item is the large feature.
   videos: [
-    { title: "glory",                year: "2024", kind: "Lyric Video",    duration: "02:38", image: "assets/images/video-glory.jpg",               url: "https://www.youtube.com/watch?v=uM9FBn8r-O4", position: "center 18%" },
     // `position` (optional) = CSS background-position, to choose the focal point of a thumbnail
+    { title: "drink, smoke & talk",  year: "2026", kind: "Lyric Video",    duration: "02:54", image: "assets/images/video-drink-smoke-talk.jpg", url: "https://www.youtube.com/watch?v=Y6ewel2JJgI", position: "58% 28%" },
+    { title: "glory",                year: "2024", kind: "Lyric Video",    duration: "02:38", image: "assets/images/video-glory.jpg",               url: "https://www.youtube.com/watch?v=uM9FBn8r-O4", position: "center 18%" },
     { title: "no one else",          year: "2026", kind: "Lyric Video",    duration: "02:58", image: "assets/images/video-no-one-else.jpg",         url: "https://www.youtube.com/watch?v=Gs8M_jEJOjE" },
     { title: "don't wanna be here",  year: "2025", kind: "Lyric Video",    duration: "02:40", image: "assets/images/video-dont-wanna-be-here.jpg",  url: "https://www.youtube.com/watch?v=B7lgUmOi3ps" },
     { title: "diamonds on my neck",  year: "2020", kind: "Official Video", duration: "02:53", image: "assets/images/video-diamonds-on-my-neck.jpg", url: "https://www.youtube.com/watch?v=MXo77Uz2mso" },
@@ -183,7 +197,7 @@ window.SITE = {
     lead: "“I have always used music as *therapy* for myself.”",
     body: [
       "Naits is a singer-songwriter and rapper from Oslo, Norway. Raised around music — his father is a musician — he released his first songs in 2017 and, in 2020, traded straight rap for something more melodic and sung. That same year *coffin girl* (with fawlin) put his sound in front of a wider audience: near-therapeutic lyrics, a distinctive vocal tone, and a blend of hip-hop, alternative pop, R&B and emo trap that is dark but never slow.",
-      "The songs come from living — a breakup, losing a friend, the fear of not getting where he wants to go — written the way he has always written, to get the feelings out. Picked up by Spotify editorial playlists like New Music Friday Norway and Norwegian Rap, he has followed with a run of singles: *lonely road*, *glory*, *comedown (a face like)*, *don't wanna be here* — and, in 2026, *no one else*.",
+      "The songs come from living — a breakup, losing a friend, the fear of not getting where he wants to go — written the way he has always written, to get the feelings out. Picked up by Spotify editorial playlists like New Music Friday Norway and Norwegian Rap, he has followed with a run of singles: *lonely road*, *glory*, *comedown (a face like)*, *don't wanna be here* — and, in 2026, *no one else* and *drink, smoke & talk*.",
     ],
     facts: [
       { k: "Based",     v: "Oslo, Norway" },

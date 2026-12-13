@@ -241,7 +241,8 @@
     el.innerHTML = ""; el.appendChild(frag);
     el.classList.add("split"); el.dataset.splitDone = "1";
     const words = $$(".w > *", el);
-    gsap.set(words, { yPercent: 110 });
+    // Start far enough down to clear the padded mask (see .split .w in style.css)
+    gsap.set(words, { yPercent: 150 });
     return words;
   }
 
@@ -524,15 +525,54 @@
   function initDiscoPreview() {
     if (!finePointer || reduced) return;
     const pv = $("#discoPreview");
+    if (!pv) return;
+    const OFFSET = 40;
+    gsap.set(pv, { xPercent: -50, yPercent: -50, x: 0, y: 0, opacity: 0, scale: 0.9, rotate: -4 });
     const px = gsap.quickTo(pv, "x", { duration: 0.7, ease: "power3" }), py = gsap.quickTo(pv, "y", { duration: 0.7, ease: "power3" });
-    $$(".disco__row").forEach(row => {
-      row.addEventListener("mouseenter", () => {
-        pv.style.backgroundImage = $(".disco__thumb", row).style.backgroundImage;
-        gsap.to(pv, { opacity: 1, scale: 1, rotate: 0, duration: 0.6, ease: "expo.out" });
-      });
-      row.addEventListener("mouseleave", () => gsap.to(pv, { opacity: 0, scale: 0.9, rotate: -4, duration: 0.5, ease: "expo.out" }));
-    });
-    $(".disco").addEventListener("mousemove", (e) => { px(e.clientX + 40); py(e.clientY); });
+
+    // The row under the pointer is the single source of truth. It is re-checked on every
+    // pointer move AND on scroll (rows slide under a still cursor while Lenis scrolls),
+    // instead of trusting per-row mouseenter/mouseleave, which miss scroll, tab switches
+    // and fast moves.
+    let active = null, visible = false, mx = -1, my = -1, queued = false;
+
+    const show = (row) => {
+      const thumb = $(".disco__thumb", row);
+      pv.style.backgroundImage = thumb ? thumb.style.backgroundImage : "";
+      // Appearing from hidden: jump to the cursor instead of flying in from the last spot
+      if (!visible && gsap.getProperty(pv, "opacity") < 0.05) { px(mx + OFFSET, mx + OFFSET); py(my, my); }
+      visible = true;
+      gsap.to(pv, { opacity: 1, scale: 1, rotate: 0, duration: 0.6, ease: "expo.out", overwrite: "auto" });
+    };
+    const hide = () => {
+      active = null;
+      if (!visible) return;
+      visible = false;
+      gsap.to(pv, { opacity: 0, scale: 0.9, rotate: -4, duration: 0.4, ease: "expo.out", overwrite: "auto" });
+    };
+    const update = () => {
+      queued = false;
+      if (mx < 0) return hide();
+      const hit = document.elementFromPoint(mx, my);
+      const row = hit && hit.closest(".disco__row");
+      if (!row) return hide();
+      if (row !== active) { active = row; show(row); }
+    };
+    const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+
+    window.addEventListener("mousemove", (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (visible) { px(mx + OFFSET); py(my); }
+      schedule();
+    }, { passive: true });
+    if (lenis) lenis.on("scroll", schedule);
+    window.addEventListener("scroll", schedule, { passive: true });
+
+    // Pointer left the window, tab switched, or a link opened a new tab: always clear
+    const reset = () => { mx = my = -1; hide(); };
+    document.documentElement.addEventListener("mouseleave", reset);
+    window.addEventListener("blur", reset);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) reset(); });
   }
 
   /* ---------------------------------------------------------
